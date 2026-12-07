@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2874f0">
+<title>Flipkart Offers | Online Shopping</title>
+<style>
+:root{--blue:#2874f0;--yellow:#ffe500;--ink:#172337;--muted:#64748b;--bg:#f1f3f6;--green:#13804a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.top{background:var(--blue);color:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0002}
+.nav{max-width:1200px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:800;font-size:22px;white-space:nowrap;line-height:1}.brand small{display:block;color:var(--yellow);font-size:11px;font-style:italic;text-align:right;margin-top:4px}
+.search{flex:1;display:flex;background:white;border-radius:3px;overflow:hidden}.search input{width:100%;padding:12px;border:0;outline:0}.search button{background:white;color:var(--blue);padding:0 14px;font-size:20px}
+.navbtn{background:transparent;color:white;font-weight:700;padding:10px 8px;white-space:nowrap}.cartcount{background:var(--yellow);color:#111;border-radius:50%;padding:2px 6px;font-size:12px;margin-left:3px}
+.hero{max-width:1200px;margin:16px auto 12px;padding:0 14px}.banner{border-radius:10px;background:linear-gradient(110deg,#0c3f9b,#2874f0 55%,#8bc6ff);color:#fff;padding:28px 26px;display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:170px;overflow:hidden}.banner h1{font-size:clamp(26px,4vw,42px);margin:0 0 8px}.banner p{margin:0 0 16px;color:#e7f0ff}.banner .cta{background:var(--yellow);padding:11px 18px;border-radius:4px;font-weight:800}.banner .emoji{font-size:clamp(60px,10vw,110px);filter:drop-shadow(0 8px 10px #0002)}
+.categories{max-width:1200px;margin:0 auto 12px;padding:14px;background:#fff;display:flex;gap:10px;overflow:auto;border-radius:8px}.cat{background:#f3f6fc;border:1px solid #e1e8f5;padding:10px 15px;border-radius:30px;white-space:nowrap;color:#334155}.cat.active,.cat:hover{background:var(--blue);color:#fff}
+.main{max-width:1200px;margin:auto;padding:0 14px 28px}.sectionhead{background:#fff;padding:16px 18px;border-radius:8px 8px 0 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}.sectionhead h2{margin:0;font-size:21px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#fff;padding:14px;border-radius:0 0 8px 8px}
+.card{border:1px solid #edf0f5;border-radius:8px;background:#fff;padding:14px;display:flex;flex-direction:column;transition:.15s}.card:hover{box-shadow:0 4px 18px #0001;transform:translateY(-2px)}.productpic{height:145px;background:#f7f9fc;border-radius:6px;display:grid;place-items:center;font-size:68px;margin-bottom:12px}.card h3{font-size:15px;line-height:1.35;margin:0 0 7px}.rating{color:#13804a;font-size:12px;margin-bottom:8px}.price{font-size:20px;font-weight:800}.old{color:#8993a4;text-decoration:line-through;font-size:12px;margin-left:5px;font-weight:400}.deal{color:#13804a;font-size:12px;margin:6px 0 12px}.add{background:#ff9f00;color:#fff;padding:10px;border-radius:4px;font-weight:800;margin-top:auto}.add:hover{background:#ee9000}
+.empty{text-align:center;padding:45px 10px;color:var(--muted);grid-column:1/-1}
+footer{background:#172337;color:#d6dce6;padding:28px 16px;text-align:center;font-size:13px}footer strong{color:white}footer p{margin:7px}
+.overlay{position:fixed;inset:0;background:#0008;z-index:20;display:none;justify-content:flex-end}.overlay.show{display:flex}.drawer{background:#fff;width:min(480px,100%);height:100%;overflow:auto;padding:20px;box-shadow:-8px 0 30px #0002}.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:12px}.drawerhead h2{margin:0}.close{background:#eef2f7;border-radius:50%;width:36px;height:36px;font-size:22px}.cartitem{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee}.miniemoji{width:56px;height:56px;display:grid;place-items:center;background:#f4f7fb;border-radius:7px;font-size:28px}.iteminfo{flex:1}.iteminfo b{display:block;margin-bottom:5px}.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{background:#eaf1ff;color:var(--blue);width:26px;height:26px;border-radius:4px}.remove{background:none;color:#c0392b;font-size:12px;margin-left:8px}.totalrow{display:flex;justify-content:space-between;padding:12px 0;font-size:18px;font-weight:800}.primary{width:100%;background:var(--blue);color:#fff;padding:13px;border-radius:5px;font-weight:800}.secondary{width:100%;background:#edf3ff;color:var(--blue);padding:12px;border-radius:5px;font-weight:700;margin-top:8px}
+.modal{position:fixed;inset:0;background:#0008;z-index:30;display:none;align-items:center;justify-content:center;padding:14px}.modal.show{display:flex}.box{background:#fff;border-radius:10px;width:min(600px,100%);max-height:94vh;overflow:auto;padding:22px}.box h2{margin:0 0 15px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:700;color:#475569}.field input,.field textarea{padding:11px;border:1px solid #cbd5e1;border-radius:5px;width:100%}.field textarea{min-height:70px;resize:vertical}.qrwrap{text-align:center;background:#f7f9fc;border-radius:8px;padding:14px;margin:14px 0}.qrwrap img{width:min(260px,80%);height:auto;display:block;margin:8px auto;border-radius:4px}.notice{font-size:12px;line-height:1.5;color:#7c4a03;background:#fff7e6;border:1px solid #ffe2a8;padding:10px;border-radius:6px}.success{background:#eaf8ef;border:1px solid #b7e4c7;color:#176b39;padding:14px;border-radius:6px;line-height:1.5}
+.adminlink{background:transparent;color:#cbd5e1;text-decoration:underline;font-size:12px;margin-top:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{gap:8px}.brand{font-size:18px}.navbtn{font-size:13px}}
+@media(max-width:600px){.nav{flex-wrap:wrap;padding:10px}.brand{flex:1}.search{order:3;flex-basis:100%}.navbtn{padding:7px 3px}.banner{padding:22px 18px;min-height:150px}.banner .emoji{font-size:55px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}.card{padding:9px}.productpic{height:110px;font-size:52px}.card h3{font-size:13px}.price{font-size:17px}.categories{margin-left:10px;margin-right:10px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.sectionhead h2{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav">
+  <div class="brand">Flipkart Offers<small>shop smart, save more ✦</small></div>
+  <form class="search" id="searchForm"><input id="searchInput" placeholder="Search for products, brands and more" aria-label="Search products"><button aria-label="Search">⌕</button></form>
+  <button class="navbtn" id="ordersBtn">My Orders</button>
+  <button class="navbtn" id="cartBtn">🛒 Cart <span class="cartcount" id="cartCount">0</span></button>
+</div></header>
+<section class="hero"><div class="banner"><div><h1>Big Deals. Better Prices.</h1><p>Everyday essentials, electronics, fashion & more.</p><button class="cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now →</button></div><div class="emoji">🛍️</div></div></section>
+<nav class="categories" id="categories"></nav>
+<main class="main" id="products"><div class="sectionhead"><h2 id="sectionTitle">Popular Products</h2><span style="font-size:12px;color:#64748b" id="resultCount"></span></div><div class="grid" id="productGrid"></div></main>
+<footer><strong>Flipkart Offers</strong><p>Shop across categories, all in one place.</p><p>Order support: use the contact details provided by the store owner.</p><button class="adminlink" id="adminBtn">Store Admin</button><p style="opacity:.65">Demo storefront • Orders are stored only in this browser unless connected to a backend.</p></footer>
+
+<div class="overlay" id="cartOverlay"><aside class="drawer"><div class="drawerhead"><h2>Your Cart</h2><button class="close" data-close="cartOverlay">×</button></div><div id="cartItems"></div><div class="totalrow"><span>Total</span><span id="cartTotal">₹0</span></div><button class="primary" id="checkoutBtn">Continue to Checkout</button></aside></div>
+
+<div class="modal" id="checkoutModal"><div class="box"><div class="drawerhead"><h2>Checkout</h2><button class="close" data-close="checkoutModal">×</button></div><div id="checkoutContent"></div></div></div>
+<div class="modal" id="ordersModal"><div class="box"><div class="drawerhead"><h2>My Orders</h2><button class="close" data-close="ordersModal">×</button></div><div id="ordersContent"></div></div></div>
+<div class="modal" id="adminModal"><div class="box"><div class="drawerhead"><h2>Store Admin</h2><button class="close" data-close="adminModal">×</button></div><div id="adminContent"></div></div></div>
+<script>
+const products=[
+{id:1,name:"Wireless Bluetooth Earbuds",cat:"Electronics",price:799,old:1499,emoji:"🎧",rating:"4.2 ★"},
+{id:2,name:"Smart Fitness Watch",cat:"Electronics",price:1199,old:2499,emoji:"⌚",rating:"4.1 ★"},
+{id:3,name:"Fast Charging Power Bank",cat:"Electronics",price:899,old:1599,emoji:"🔋",rating:"4.3 ★"},
+{id:4,name:"Mobile Phone Stand",cat:"Electronics",price:199,old:399,emoji:"📱",rating:"4.0 ★"},
+{id:5,name:"Everyday Casual T-Shirt",cat:"Fashion",price:399,old:799,emoji:"👕",rating:"4.1 ★"},
+{id:6,name:"Classic Backpack",cat:"Fashion",price:649,old:1299,emoji:"🎒",rating:"4.3 ★"},
+{id:7,name:"Sports Running Shoes",cat:"Fashion",price:999,old:1999,emoji:"👟",rating:"4.2 ★"},
+{id:8,name:"Sunglasses",cat:"Fashion",price:299,old:699,emoji:"🕶️",rating:"4.0 ★"},
+{id:9,name:"Kitchen Storage Set",cat:"Home",price:349,old:699,emoji:"🍱",rating:"4.1 ★"},
+{id:10,name:"LED Desk Lamp",cat:"Home",price:499,old:999,emoji:"💡",rating:"4.2 ★"},
+{id:11,name:"Water Bottle",cat:"Home",price:249,old:499,emoji:"🧴",rating:"4.0 ★"},
+{id:12,name:"Soft Cushion Set",cat:"Home",price:599,old:1099,emoji:"🛋️",rating:"4.2 ★"},
+{id:13,name:"Skincare Essentials Kit",cat:"Beauty",price:499,old:899,emoji:"🧴",rating:"4.1 ★"},
+{id:14,name:"Makeup Brush Set",cat:"Beauty",price:299,old:599,emoji:"💄",rating:"4.0 ★"},
+{id:15,name:"Kids Building Blocks",cat:"Toys",price:449,old:899,emoji:"🧸",rating:"4.4 ★"},
+{id:16,name:"Notebook & Stationery Pack",cat:"Books & Stationery",price:199,old:399,emoji:"📚",rating:"4.2 ★"}
+];
+let cart=JSON.parse(localStorage.getItem("fo_cart")||"{}"), activeCat="All", query="";
+const inr=n=>"₹"+Number(n).toLocaleString("en-IN");
+function saveCart(){localStorage.setItem("fo_cart",JSON.stringify(cart));updateCount()}
+function updateCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function cats(){let list=["All",...new Set(products.map(p=>p.cat))];document.getElementById("categories").innerHTML=list.map(c=>`<button class="cat ${c===activeCat?'active':''}" onclick="setCat(${JSON.stringify(c)})">${c}</button>`).join("")}
+function setCat(c){activeCat=c;cats();render()}
+function render(){let list=products.filter(p=>(activeCat==="All"||p.cat===activeCat)&&p.name.toLowerCase().includes(query.toLowerCase()));document.getElementById("sectionTitle").textContent=activeCat==="All"?"Popular Products":activeCat;document.getElementById("resultCount").textContent=list.length+" items";document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="card"><div class="productpic">${p.emoji}</div><h3>${p.name}</h3><div class="rating">${p.rating} · Popular pick</div><div class="price">${inr(p.price)} <span class="old">${inr(p.old)}</span></div><div class="deal">${Math.round((1-p.price/p.old)*100)}% off · Great deal</div><button class="add" onclick="add(${p.id})">ADD TO CART</button></article>`).join(""):`<div class="empty">No products found. Try another search.</div>`}
+function add(id){cart[id]=(cart[id]||0)+1;saveCart();drawCart();document.getElementById("cartOverlay").classList.add("show")}
+function total(){return products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0)}
+function drawCart(){let chosen=products.filter(p=>cart[p.id]);document.getElementById("cartItems").innerHTML=chosen.length?chosen.map(p=>`<div class="cartitem"><div class="miniemoji">${p.emoji}</div><div class="iteminfo"><b>${p.name}</b>${inr(p.price)}<div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${cart[p.id]}</span><button onclick="changeQty(${p.id},1)">+</button><button class="remove" onclick="removeItem(${p.id})">Remove</button></div></div></div>`).join(""):`<div class="empty">Your cart is empty.</div>`;document.getElementById("cartTotal").textContent=inr(total());document.getElementById("checkoutBtn").disabled=!chosen.length;document.getElementById("checkoutBtn").style.opacity=chosen.length?1:.5}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];saveCart();drawCart()}
+function removeItem(id){delete cart[id];saveCart();drawCart()}
+function show(id){document.getElementById(id).classList.add("show")}function hide(id){document.getElementById(id).classList.remove("show")}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>hide(b.dataset.close));
+document.getElementById("cartBtn").onclick=()=>{drawCart();show("cartOverlay")};
+document.getElementById("searchForm").onsubmit=e=>{e.preventDefault();query=document.getElementById("searchInput").value.trim();render();document.getElementById("products").scrollIntoView({behavior:"smooth"})};
+document.getElementById("checkoutBtn").onclick=()=>{hide("cartOverlay");checkoutForm();show("checkoutModal")};
+function checkoutForm(){document.getElementById("checkoutContent").innerHTML=`<p style="color:#64748b;font-size:13px">Enter delivery details, then scan the QR code to pay.</p><form id="orderForm"><div class="fields"><div class="field"><label>Full name *</label><input name="name" required maxlength="80" placeholder="Your name"></div><div class="field"><label>Mobile number *</label><input name="phone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit number"></div><div class="field full"><label>Full delivery address *</label><textarea name="address" required maxlength="400" placeholder="House, street, area, city, state, PIN code"></textarea></div><div class="field full"><label>Order notes (optional)</label><input name="notes" maxlength="200" placeholder="Any delivery instructions"></div></div><div class="qrwrap"><b>Pay using UPI QR</b><img src="upi-qr.png" alt="Store UPI QR code"><p style="margin:4px 0;font-size:13px">Order total: <b>${inr(total())}</b></p><p style="font-size:12px;color:#64748b">Scan with your UPI app and enter the exact amount shown.</p></div><div class="notice">Important: this website cannot automatically verify UPI payment. Confirm the money in your own UPI/bank app before dispatching. Do not rely only on a screenshot.</div><p style="font-size:13px"><label><input type="checkbox" name="paid" required> I have made the payment (store owner must verify it)</label></p><button class="primary" type="submit">Place Order</button></form>`;
+document.getElementById("orderForm").onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);let order={id:"FO"+Date.now().toString().slice(-8),date:new Date().toLocaleString("en-IN"),name:f.get("name"),phone:f.get("phone"),address:f.get("address"),notes:f.get("notes"),items:products.filter(p=>cart[p.id]).map(p=>({id:p.id,name:p.name,price:p.price,qty:cart[p.id]})),total:total(),paymentStatus:"Pending verification",status:"Order received"};let arr=JSON.parse(localStorage.getItem("fo_orders")||"[]");arr.unshift(order);localStorage.setItem("fo_orders",JSON.stringify(arr));cart={};saveCart();document.getElementById("checkoutContent").innerHTML=`<div class="success"><h3>Order placed on this device!</h3><p>Order ID: <b>${order.id}</b></p><p>Your payment status is <b>Pending verification</b>. The store owner must confirm receipt before shipping.</p><p><b>Important:</b> this order is saved in this browser only. It is not automatically sent to a store owner or another device.</p><button class="primary" onclick="hide('checkoutModal');openOrders()">View My Orders</button></div>`;};}
+function openOrders(){let arr=JSON.parse(localStorage.getItem("fo_orders")||"[]");document.getElementById("ordersContent").innerHTML=arr.length?arr.map(o=>`<div style="border:1px solid #e2e8f0;border-radius:7px;padding:13px;margin:12px 0"><b>Order ${o.id}</b><p style="font-size:12px;color:#64748b">${o.date}</p><p>${o.items.map(i=>`${i.name} × ${i.qty}`).join("<br>")}</p><b>Total: ${inr(o.total)}</b><p style="font-size:13px">Payment: ${o.paymentStatus}<br>Status: ${o.status}</p></div>`).join(""):`<div class="empty">No orders saved in this browser yet.</div>`;show("ordersModal")}
+document.getElementById("ordersBtn").onclick=openOrders;
+document.getElementById("adminBtn").onclick=()=>{document.getElementById("adminContent").innerHTML=`<div class="notice">This is a local demo admin view, not a secure online admin system. Orders only appear in this same browser.</div><p><button class="primary" onclick="showAdminOrders()">View local orders</button></p><div id="adminOrders"></div><p style="font-size:12px;color:#64748b">For a real store, connect a hosted database, secure owner login, inventory and payment verification.</p>`;show("adminModal")};
+function showAdminOrders(){let arr=JSON.parse(localStorage.getItem("fo_orders")||"[]");document.getElementById("adminOrders").innerHTML=arr.length?arr.map(o=>`<div style="border:1px solid #ddd;border-radius:6px;padding:10px;margin:8px 0"><b>${o.id} — ${inr(o.total)}</b><p>${o.name} · ${o.phone}</p><p>${o.address}</p><p>${o.items.map(i=>`${i.name} × ${i.qty}`).join(", ")}</p><b>${o.paymentStatus}</b></div>`).join(""):`<p>No local orders yet.</p>`}
+cats();render();updateCount();drawCart();
+</script>
+</body></html>
